@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0c16"><title>HireLens — Interactive portfolio demo</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header class="topbar">
+  <button class="wordmark" id="home" aria-label="HireLens home"><span class="logo-mark"><i></i><i></i></span>hire<span>lens</span><sup>.</sup></button>
+  <nav aria-label="Main navigation"><button class="nav-link" id="navStart">Workspace</button><button class="nav-link" id="historyBtn">History</button><a class="nav-link source-link" href="https://github.com/SURYAx07/Hirelens" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav>
+  <button class="nav-cta" id="navDemo">Try a sample <span>↗</span></button>
+</header>
+<main><div class="demo-banner"><span><i></i><strong>Interactive portfolio demo</strong> · Fictional sample data only. Full Python backend and local Ollama features are available in the GitHub project.</span><a href="https://github.com/SURYAx07/Hirelens" target="_blank" rel="noopener noreferrer">View source ↗</a></div>
+<section id="landing" class="landing">
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="tiny-dot"></span> Resume intelligence</div>
+      <h1>Turn your resume<br>into your <em>next<br class="hero-break"> opportunity.</em></h1>
+      <p>Understand your fit for a role, uncover skill gaps and refine the experience you already have.</p>
+      <div class="hero-actions"><button class="primary" id="startHero">Open sample analysis <span aria-hidden="true">↗</span></button><button class="secondary" id="sampleHero"><span class="play-mark" aria-hidden="true">▷</span> Explore sample</button></div>
+      <div class="hero-note"><span class="shield">◇</span> Demo uses precomputed sample results · No personal documents accepted</div>
+    </div>
+    <div class="hero-canvas" aria-label="Preview of a fictional resume analysis">
+      <div class="preview-window">
+        <div class="preview-top"><div class="window-dots"><i></i><i></i><i></i></div><span class="preview-brand">hirelens / review</span><span class="preview-sample"><i></i> Sample</span></div>
+        <div class="preview-toolbar"><div><div class="preview-small">RESUME REVIEW</div><strong>Junior Data Analyst</strong></div><button class="preview-open" id="previewOpen">Open review <span>↗</span></button></div>
+        <div class="preview-layout">
+          <div class="preview-paper"><div class="preview-doc-title"><span class="doc-icon">▤</span><div><strong>Resume evidence</strong><small>Alex Rivera</small></div></div><div class="preview-sheet"><div class="preview-person">Alex Rivera</div><div class="preview-role">Junior Data Analyst</div><div class="preview-rule"></div><div class="preview-label">Technical skills</div><div class="preview-skills"><span>Python</span><span>SQL</span><span>Excel</span><span>Tableau</span></div><div class="preview-label">Projects</div><b>Retail Sales Exploration</b><div class="mock-line long"></div><div class="mock-line medium"></div><div class="highlight-line">Built SQL queries to calculate revenue.</div><div class="mock-line long"></div><div class="mock-line short"></div><div class="preview-label">Education</div><div class="mock-line long"></div></div></div>
+          <div class="preview-insights"><div class="preview-score"><div class="preview-small">ROLE COMPATIBILITY</div><div class="preview-score-main"><div class="mini-ring"><div><b>55</b><small>/ 100</small></div></div><div><strong>Partial alignment</strong><small>Review skills and evidence</small></div></div><div class="preview-meter"><span>Skill coverage <b>62%</b></span><i><em style="width:62%"></em></i></div><div class="preview-meter"><span>Text similarity <b>36%</b></span><i><em style="width:36%"></em></i></div></div>
+            <div class="preview-match"><div><span class="match-dot"></span><strong>Detected skills</strong><b>9</b></div><div class="mini-chips"><span>Python ✓</span><span>SQL ✓</span><span>Excel ✓</span></div></div>
+            <div class="preview-gaps"><div><span class="gap-dot"></span><strong>Skills to review</strong><b>6</b></div><div class="mini-chips"><span>Power BI</span><span>Statistics</span></div></div>
+          </div>
+        </div>
+        <div class="preview-footer"><span><i></i> Evidence-linked analysis</span><span>Fictional sample · Not an ATS score</span></div>
+      </div>
+      <div class="floating-signal"><span class="signal-icon">✓</span><div><strong>Evidence identified</strong><small>SQL query development</small></div></div>
+    </div>
+  </div>
+  <div class="feature-strip">
+    <div><span class="feature-icon">◎</span><span><strong>Match with evidence</strong><small>Compare recognized skills and document similarity.</small></span></div>
+    <div><span class="feature-icon">✳</span><span><strong>Refine your resume</strong><small>Edit statements with optional local AI suggestions.</small></span></div>
+    <div><span class="feature-icon">▤</span><span><strong>Prepare with purpose</strong><small>Practice questions based on the role and your experience.</small></span></div>
+  </div>
+</section>
+<section id="workspace" class="workspace" hidden>
+  <div class="workspace-header"><div><div class="eyebrow"><span class="tiny-dot"></span> YOUR REVIEW DESK</div><h1 id="workspaceTitle">Start with the evidence.</h1><p id="workspaceSubtitle">Add your resume and the job description to build your review.</p></div><button class="text-button" id="newAnalysis">New review ↗</button></div>
+  <div class="workflow" role="navigation" aria-label="Review steps"><button data-step="input" class="step active"><span>01</span> Documents</button><button data-step="analysis" class="step" disabled><span>02</span> Analysis</button><button data-step="optimize" class="step" disabled><span>03</span> Resume editor</button><button data-step="interview" class="step" disabled><span>04</span> Interview studio</button></div>
+  <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+  <section id="inputPanel" class="desk">
+    <div class="intake-grid">
+      <article class="intake-card"><div class="panel-kicker">YOUR EXPERIENCE</div><div class="panel-heading"><h2>Your resume</h2><span class="small-label">PDF · DOCX · TXT</span></div>
+        <label for="resumeFile" class="dropzone" id="dropzone" hidden><span class="upload-icon">↥</span><span><strong>Drop your resume here</strong><small>or click to choose a file · max 8 MB</small></span><span class="upload-plus">+</span><input type="file" id="resumeFile" accept=".pdf,.docx,.txt" disabled></label>
+        <div class="input-label"><label for="resumeText">Resume text</label><span id="resumeCount">0 characters</span></div><textarea id="resumeText" placeholder="Loading fictional resume..." maxlength="40000" readonly></textarea>
+      </article>
+      <article class="intake-card jd-card"><div class="panel-kicker">THE OPPORTUNITY</div><div class="panel-heading"><h2>Job description</h2><span class="small-label">Required</span></div><p>Explore the fictional vacancy used for this demo. The local application accepts your own job descriptions.</p><div class="input-label"><label for="jdText">Job description</label><span id="jdCount">0 characters</span></div><textarea id="jdText" placeholder="Loading fictional description..." maxlength="40000" readonly></textarea></article>
+    </div>
+    <div class="intake-footer"><button class="text-button" id="loadSample">Use fictional sample ↗</button><div><span class="privacy-note">Fictional data only · Results precomputed by Python.</span><button class="primary" id="analyzeBtn">View sample compatibility <span>↗</span></button></div></div>
+  </section>
+  <section id="analysisPanel" hidden>
+    <div class="review-grid">
+      <article class="document review-card"><div class="document-head"><div><div class="panel-kicker">RESUME EVIDENCE</div><h2>Source documents</h2></div><button id="editInput" class="text-button">Edit source ↗</button></div><div class="document-tabs"><button id="viewResume" class="selected" aria-pressed="true">Resume</button><button id="viewJD" aria-pressed="false">Job description</button></div><div id="documentText" class="paper-view"></div><div id="jdDocument" class="paper-view jd-document" hidden></div></article>
+      <div class="review-right"><article class="review-card score-panel"><div class="score-heading"><div class="panel-kicker">ROLE COMPATIBILITY</div><span class="heuristic-label">Explainable score</span></div><div class="score-layout"><div id="scoreRing" class="score-ring"><div><strong id="scoreValue">—</strong><span> / 100</span></div></div><div><h2 id="scoreTitle">Your match</h2><p id="scoreExplanation"></p><div id="scoreBreakdown" class="breakdown"></div></div></div><details><summary>How is this score calculated?</summary><p id="scoreMethod"></p><p>This is an educational heuristic, not an official ATS score, hiring decision, or probability of selection.</p></details></article>
+        <article class="review-card skill-panel"><div class="panel-heading"><h2>Skills &amp; evidence</h2><span id="skillCount" class="small-label"></span></div><div class="skill-tabs" role="tablist"><button id="matchedTab" class="selected" role="tab" aria-selected="true">Detected <span id="matchedNum"></span></button><button id="missingTab" role="tab" aria-selected="false">Not detected <span id="missingNum"></span></button><button id="otherTab" role="tab" aria-selected="false">Other <span id="otherNum"></span></button></div><div id="skillList" class="skill-list"></div><p class="fineprint">A detected mention does not establish proficiency. A missing mention does not prove that you lack a skill.</p></article>
+      </div>
+    </div>
+    <div class="result-footer"><button class="secondary" id="saveHistory">Save summary</button><button class="secondary" id="exportReport">Download report</button><button class="primary" id="toOptimize">Improve my resume <span>↗</span></button></div>
+  </section>
+  <section id="optimizePanel" hidden>
+    <div class="editor-intro"><div><h2>Make every line stronger.</h2><p>Review your original statements. Add only evidence you can verify.</p></div><label class="model-label">Local model (unavailable online) <input id="modelInput" value="qwen2.5:3b" maxlength="80" readonly></label></div>
+    <div id="suggestions" class="suggestion-list"></div><div class="local-note"><strong>Full AI integration available locally:</strong> This public demo supports manual editing and offline writing guidance. To generate rewrites with Ollama, clone the GitHub project and follow its README.</div>
+    <div class="result-footer"><button class="secondary" id="downloadEdits">Export edited bullets</button><button class="primary" id="toInterview">Practice the interview <span>↗</span></button></div>
+  </section>
+  <section id="interviewPanel" hidden>
+    <div class="interview-grid"><article class="review-card interview-main"><div class="panel-kicker">INTERVIEW STUDIO</div><div class="question-top"><span id="questionType" class="question-type"></span><span id="questionProgress" class="small-label"></span></div><h2 id="questionText"></h2><div class="question-guide" id="questionGuide"></div><label for="answerText" class="answer-label">Your practice answer</label><textarea id="answerText" placeholder="Use a real example. What was the problem, what did you do, and how did you validate the result?"></textarea><div id="answerFeedback" class="answer-feedback" hidden></div><div class="interview-actions"><button class="secondary" id="prevQuestion">← Previous</button><button class="secondary" id="evaluateAnswer">Check structure</button><button class="primary" id="nextQuestion">Next question →</button></div></article><article class="review-card question-index"><h2>Practice queue</h2><div id="questionList"></div><button class="secondary" id="exportPractice">Export practice notes</button></article></div>
+  </section>
+</section>
+</main>
+<dialog id="historyDialog"><div class="dialog-head"><div><h2>Saved reviews</h2><p>Sample scores and skill counts are kept only for this browser session.</p></div><button class="icon-button" id="closeHistory" aria-label="Close">×</button></div><div id="historyList"></div><div class="dialog-actions"><button class="secondary" id="clearHistory">Clear history</button></div></dialog>
+<footer><span>hirelens<span class="violet">.</span> <span class="footer-muted">— A local resume intelligence project</span></span><span class="footer-muted">Local workspace · Resume intelligence</span></footer>
+<script src="demo-data.js"></script>
+<script src="app.js"></script>
+</body></html>
