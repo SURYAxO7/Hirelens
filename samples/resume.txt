@@ -1,0 +1,25 @@
+ALEX RIVERA
+Junior Data Analyst | Bengaluru | Fictional demonstration resume
+
+SUMMARY
+Computer science graduate with hands-on data analytics project experience and an interest in practical business intelligence.
+
+SKILLS
+Python, SQL, Excel, Tableau, Pandas, Git, SQLite, data cleaning, data visualization
+
+PROJECTS
+Retail Sales Exploration
+- Cleaned retail transaction data using Pandas and checked missing values and duplicate records.
+- Built SQL queries to calculate distinct orders, revenue and product performance.
+- Created interactive dashboards in Tableau with category and regional filters.
+
+Customer Churn Study
+- Used scikit-learn to train a basic machine learning classifier and compared its predictions on a held-out test set.
+- Documented the analysis, feature preparation and model limitations.
+
+EXPERIENCE
+Data Analytics Training
+- Worked on exploratory data analysis exercises and shared findings with peers.
+
+EDUCATION
+Bachelor of Engineering, Computer Science

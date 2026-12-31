@@ -1,0 +1,12 @@
+Junior Data Analyst — Fictional example vacancy
+
+Responsibilities:
+Analyze customer and operational data, create actionable reports and communicate findings to stakeholders. Build clear dashboards and validate data quality.
+
+Required skills:
+Python, SQL, Excel, Power BI, data cleaning, data visualization, statistics and communication skills.
+
+Preferred skills:
+ETL, REST APIs, Git, Tableau, machine learning and AWS.
+
+A bachelor's degree or equivalent practical experience is desirable. Candidates should be comfortable explaining their analytical decisions and learning new tools.

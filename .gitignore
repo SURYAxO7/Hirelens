@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+data/*.sqlite3
+.env
+frontend-old/
+
+frontend old/
+frontend-old/
